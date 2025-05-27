@@ -42,8 +42,19 @@ SkillPath is a full-stack web application built to empower self-learners, studen
 
 ---
 
+🤝 Contributing
+Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
+
+Ensure you follow the existing code style and include relevant test coverage where applicable.
+
+📄 License
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+
 ### 🚀 Backend Setup
 
+```bash
 git clone https://github.com/yourusername/skillpath_journey.git
 cd backend
 npm install
@@ -64,7 +75,6 @@ docker-compose up --build
 
 📁 Project Structure
 
-```bash
 skillpath/
 ├── backend/
 │   ├── controllers/
@@ -81,16 +91,6 @@ skillpath/
 ├── Dockerfile
 ├── docker-compose.yml
 └── README.md
-
----
-
-🤝 Contributing
-Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
-
-Ensure you follow the existing code style and include relevant test coverage where applicable.
-
-📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
 
 ---
 
