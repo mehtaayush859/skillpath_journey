@@ -8,7 +8,8 @@ const mongoSanitize = require("express-mongo-sanitize");
 const xss = require("xss-clean");
 const { swaggerUi, swaggerSpec } = require("./config/swagger");
 
-
+const dashboardRoutes = require("./routes/dashboardRoutes");
+const todayRoutes = require("./routes/todayRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const authRoutes = require("./routes/authRoutes");
 const goalRoutes = require("./routes/goalRoutes");
@@ -25,6 +26,9 @@ const bookmarkRoutes = require("./routes/bookmarkRoutes");
 const friendRoutes = require("./routes/friendRoutes");
 const commentRoutes = require("./routes/commentRoutes");
 const exportRoutes = require("./routes/exportRoutes");
+const searchRoutes = require("./routes/searchRoutes");
+const leaderboardRoutes = require("./routes/leaderboardRoutes");
+const timelineRoutes = require("./routes/timelineRoutes");
 
 dotenv.config();
 const app = express();
@@ -43,6 +47,8 @@ app.use(generalLimiter);
 
 // Routes
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/today", todayRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/goals", goalRoutes);
@@ -59,6 +65,10 @@ app.use("/api/bookmarks", bookmarkRoutes);
 app.use("/api/friends", friendRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/export", exportRoutes);
+app.use("/api/search", searchRoutes);
+app.use("/api/leaderboard", leaderboardRoutes);
+app.use("/api/timeline", timelineRoutes);
+
 
 
 
