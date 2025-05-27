@@ -78,17 +78,13 @@ skillpath/
 ├── docker-compose.yml
 └── README.md
 
+
 🤝 Contributing
 Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
 
 Ensure you follow the existing code style and include relevant test coverage where applicable.
 
 📄 License
-This project is licensed under the MIT License - see the 
-LICENSE file for details.
+This project is licensed under the MIT License - see the LICENSE file for details.
+---
 
-Would you like me to:
-- Export this as a `.md` file you can directly drop into your repo?
-- Or help you create a matching `/frontend/README.md` starter when you build the UI?
-
-You're now running a **full-stack professional open-source project** 💼🚀 ​:contentReference[oaicite:0]{index=0}​
