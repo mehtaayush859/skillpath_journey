@@ -64,20 +64,25 @@ docker-compose up --build
 
 📁 Project Structure
 
+```bash
 skillpath/
 ├── backend/
 │   ├── controllers/
 │   ├── models/
 │   ├── routes/
 │   ├── services/
+│   ├── config/
 │   └── app.js
-├── frontend/ (TBD)
-│   └── ...
-├── .github/workflows/ci-cd.yml
+├── frontend/
+│   ├── src/
+│   │   ├── TBD/
+├── .github/workflows/
+│   └── ci-cd.yml
 ├── Dockerfile
 ├── docker-compose.yml
 └── README.md
 
+---
 
 🤝 Contributing
 Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
@@ -86,5 +91,6 @@ Ensure you follow the existing code style and include relevant test coverage whe
 
 📄 License
 This project is licensed under the MIT License - see the LICENSE file for details.
+
 ---
 
