@@ -44,34 +44,26 @@ SkillPath is a full-stack web application built to empower self-learners, studen
 
 ### 🚀 Backend Setup
 
-```bash
 git clone https://github.com/yourusername/skillpath_journey.git
 cd backend
 npm install
+
 🔐 Environment Variables
 Create a .env file in the /backend directory:
-
 env
-Copy
-Edit
+
 MONGO_URI=mongodb+srv://<your-db-uri>
 JWT_SECRET=your_jwt_secret
+
 🧪 Running Locally
-bash
-Copy
-Edit
 npm run dev
 Visit: http://localhost:5000/api-docs for Swagger docs.
 
 🐳 Docker Compose (Optional)
-bash
-Copy
-Edit
 docker-compose up --build
+
 📁 Project Structure
-plaintext
-Copy
-Edit
+
 skillpath/
 ├── backend/
 │   ├── controllers/
@@ -85,19 +77,15 @@ skillpath/
 ├── Dockerfile
 ├── docker-compose.yml
 └── README.md
+
 🤝 Contributing
 Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
 
 Ensure you follow the existing code style and include relevant test coverage where applicable.
 
 📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-yaml
-Copy
-Edit
-
----
+This project is licensed under the MIT License - see the 
+LICENSE file for details.
 
 Would you like me to:
 - Export this as a `.md` file you can directly drop into your repo?
