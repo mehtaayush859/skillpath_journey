@@ -32,5 +32,9 @@ router.get("/", authenticate, goalController.getGoals);
 router.get("/:id", authenticate, goalController.getGoalById);
 router.put("/:id", authenticate, goalController.updateGoal);
 router.delete("/:id", authenticate, goalController.deleteGoal);
+router.put("/:id/toggle-complete", authenticate, goalController.toggleGoalCompletion);
+router.patch("/:id", authenticate, goalController.partialUpdateGoal);
+
+
 
 module.exports = router;

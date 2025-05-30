@@ -131,3 +131,84 @@ exports.deleteGoal = async (req, res) => {
     res.status(400).json({ error: err.message });
   }
 };
+
+async function updateGoalCompletion(goalId) {
+  const totalModules = await Module.countDocuments({ goalId });
+  const completedModules = await Module.countDocuments({ goalId, completed: true });
+
+  const goal = await Goal.findById(goalId);
+  if (!goal) return;
+
+  if (totalModules > 0 && totalModules === completedModules) {
+    goal.isCompleted = true;
+    goal.completedAt = new Date();
+  } else {
+    goal.isCompleted = false;
+    goal.completedAt = null;
+  }
+
+  await goal.save();
+}
+
+exports.partialUpdateGoal = async (req, res) => {
+  try {
+    const updates = req.body;
+
+    // Filter allowed fields
+    const allowedUpdates = ['notes', 'dueDate', 'tags', 'title', 'description'];
+    const isValid = Object.keys(updates).every((key) => allowedUpdates.includes(key));
+    if (!isValid) {
+      return res.status(400).json({ error: "Invalid update field(s)" });
+    }
+
+    const goal = await Goal.findOneAndUpdate(
+      { _id: req.params.id, createdBy: req.user.id },
+      updates,
+      { new: true }
+    );
+
+    if (!goal) return res.status(404).json({ error: "Goal not found" });
+
+    await updateGoalCompletion(goal._id);
+
+    await logActivity({
+      userId: req.user.id,
+      action: "patch_goal",
+      targetType: "Goal",
+      targetId: goal._id,
+      description: `Updated goal fields: ${Object.keys(updates).join(", ")}`,
+    });
+
+    res.status(200).json(goal);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+};
+
+exports.toggleGoalCompletion = async (req, res) => {
+  try {
+    const goal = await Goal.findOne({
+      _id: req.params.id,
+      createdBy: req.user.id,
+    });
+    if (!goal) return res.status(404).json({ error: "Goal not found" });
+
+    goal.isCompleted = !goal.isCompleted;
+    goal.completedAt = goal.isCompleted ? new Date() : null;
+
+    await goal.save();
+    await logActivity({
+      userId: req.user.id,
+      action: goal.isCompleted ? "complete_goal" : "uncomplete_goal",
+      targetType: "Goal",
+      targetId: goal._id,
+      description: `Marked goal as ${goal.isCompleted ? "complete" : "incomplete"}`,
+    });
+
+    res.status(200).json(goal);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+};
+
+
